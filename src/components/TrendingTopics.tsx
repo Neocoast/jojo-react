@@ -3,9 +3,17 @@ import { useState } from 'react';
 import { TrendingTopicsModal } from '@/components/TrendingTopicsModal';
 import { useGetMeQuery } from '@/services/authApi';
 
+const getStoredTags = (): string[] => {
+  try {
+    return JSON.parse(localStorage.getItem('trending-topics') ?? '[]');
+  } catch {
+    return [];
+  }
+};
+
 const TrendingTopics = () => {
   const { data: user } = useGetMeQuery();
-  const [appliedTags, setAppliedTags] = useState<string[]>(() => JSON.parse(localStorage.getItem('trending-topics') ?? '[]'));
+  const [appliedTags, setAppliedTags] = useState<string[]>(getStoredTags);
 
   const favoriteTags = user?.favoriteTags.map((tag) => tag.slug) ?? [];
   const visibleTags = appliedTags.length > 0 ? appliedTags : favoriteTags;

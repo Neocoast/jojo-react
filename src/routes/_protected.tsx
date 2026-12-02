@@ -16,10 +16,8 @@ const ProtectedLayout = () => {
         <main className="flex-1 min-w-0">
           <Outlet />
         </main>
-        <aside className="-my-6 -mr-6 hidden w-80 shrink-0 flex-col gap-6 border-l lg:flex border-border bg-white p-6">
-          <div className="h-52 shrink-0 border-b border-border" />
+        <aside className="-my-6 -mr-6 hidden w-80 shrink-0 flex-col justify-center border-l lg:flex border-border bg-white p-6">
           <TrendingTopics />
-          <div />
         </aside>
       </div>
     </div>

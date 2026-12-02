@@ -51,13 +51,13 @@ const TrendingTopicsModal = ({ appliedTags, onApply }: TrendingTopicsModalProps)
   return (
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
-        <Button type="button" variant="link" className="h-auto p-0 font-normal">
+        <Button type="button" variant="link" size="sm">
           See All
           <ArrowUpRight />
         </Button>
       </DialogTrigger>
 
-      <DialogContent className="gap-8 p-6 sm:max-w-175 [&>[data-slot=dialog-close]]:top-6 [&>[data-slot=dialog-close]]:right-6">
+      <DialogContent showCloseButton className="gap-8 p-6 sm:max-w-175 [&>[data-slot=dialog-close]]:top-6 [&>[data-slot=dialog-close]]:right-6">
         <DialogHeader>
           <DialogTitle className="text-lg font-normal">Your Preferences</DialogTitle>
           <DialogDescription>You can select up to three simultaneously.</DialogDescription>
@@ -87,10 +87,10 @@ const TrendingTopicsModal = ({ appliedTags, onApply }: TrendingTopicsModalProps)
         </ul>
 
         <DialogFooter>
-          <Button type="button" variant="outline" className="min-w-20 bg-white px-4 leading-6 text-foreground" onClick={() => setDraftTags([])}>
+          <Button type="button" variant="outline" size="xl" onClick={() => setDraftTags([])}>
             Clean
           </Button>
-          <Button type="button" className="min-w-20 leading-6" onClick={applySelection}>
+          <Button type="button" size="xl" onClick={applySelection}>
             Apply
           </Button>
         </DialogFooter>
