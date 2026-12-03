@@ -32,6 +32,7 @@ export const logoutUser = () => (dispatch: Dispatch) => {
   localStorage.removeItem('uid');
   localStorage.removeItem('client');
   localStorage.removeItem('expiry');
+  localStorage.removeItem('trending-topics');
   dispatch(logout());
   // Clear the RTK Query cache so the next user doesn't see this account's data
   dispatch(api.util.resetApiState());
