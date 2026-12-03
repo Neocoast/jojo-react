@@ -2,31 +2,22 @@ import { useState } from 'react';
 import { Plus } from 'lucide-react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
+import toast from 'react-hot-toast';
 
 import { Button } from '@/components/ui/button';
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from '@/components/ui/alert-dialog';
+import { ConfirmationModal } from '@/components/ConfirmationModal';
 import { FormField } from '@/components/ui/form-field';
 import { TagsCombobox } from '@/components/ui/combobox';
 import { useGetTagsQuery } from '@/services/tagsApi';
 import { createPostSchema, type CreatePostFormData } from '@/validations/createPosts';
 import { useCreatePostMutation } from '@/services/postsApi';
 import { showSuccessToast } from '@/components/SuccessToast';
-import toast from 'react-hot-toast';
 
 export const CreatePostForm = () => {
   const [createPost, { isLoading }] = useCreatePostMutation();
   const { data: tags = [] }  = useGetTagsQuery();
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
+  const [isDiscardModalOpen, setIsDiscardModalOpen] = useState(false);
   const {
     register,
     handleSubmit,
@@ -41,16 +32,16 @@ export const CreatePostForm = () => {
   const title = watch('title');
   const body = watch('body');
 
-  let isFormFilled;
-  if (title && body) {
-    isFormFilled = true;
-  } else {
-    isFormFilled = false;
-  }
+  const isFormFilled = Boolean(title && body);
 
   const clearForm = () => {
     reset();
     setSelectedTags([]);
+  };
+
+  const discardPost = () => {
+    clearForm();
+    setIsDiscardModalOpen(false);
   };
 
    const onSubmit = async (data: CreatePostFormData) => {
@@ -63,7 +54,7 @@ export const CreatePostForm = () => {
     if (error) {
       let message = 'Could not create the post. Please try again.';
 
-      // Si la API dice por qué falló ({ errors: ["Title can't be blank"] }), mostramos eso
+      // If the API says why it failed ({ errors: ["Title can't be blank"] }), show that
       if ('data' in error) {
         const responseData = error.data as { errors?: unknown } | undefined;
         const apiErrors = responseData?.errors;
@@ -109,25 +100,22 @@ export const CreatePostForm = () => {
     </div>
 
     <div className="flex items-center justify-end gap-2">
-      <AlertDialog>
-        <AlertDialogTrigger asChild>
-          <Button type="button" variant="ghost" className="font-normal text-primary hover:text-primary aria-expanded:text-primary">Delete</Button>
-        </AlertDialogTrigger>
-        <AlertDialogContent className="gap-4 p-6 data-[size=default]:max-w-[calc(100%-2rem)] data-[size=default]:sm:max-w-lg">
-          <AlertDialogHeader className="place-items-start text-left">
-            <AlertDialogTitle className="text-xl">Do you want to discard this post?</AlertDialogTitle>
-            <AlertDialogDescription>Your draft will be lost.</AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter className="mx-0 mb-0 rounded-none border-t-0 bg-transparent p-0">
-            <AlertDialogCancel className="min-w-20 bg-white text-primary leading-6">Cancel</AlertDialogCancel>
-            <AlertDialogAction onClick={clearForm} className="min-w-20 leading-6">Discard</AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+      <Button type="button" variant="link" onClick={() => setIsDiscardModalOpen(true)}>
+        Delete
+      </Button>
       <Button type="submit" disabled={!isFormFilled || isLoading}>
         <Plus /> Post
       </Button>
     </div>
+
+    <ConfirmationModal
+      open={isDiscardModalOpen}
+      onOpenChange={setIsDiscardModalOpen}
+      onConfirm={discardPost}
+      title="Do you want to discard this post?"
+      description="Your draft will be lost."
+      confirmLabel="Discard"
+    />
     </form>
   )
 }

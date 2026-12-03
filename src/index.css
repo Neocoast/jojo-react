@@ -136,7 +136,7 @@
    }
  }
 
-/* Barra del toast: crece de 0 a todo el ancho */
+/* Toast progress bar: grows from 0 to full width */
 @keyframes toast-progress {
   from {
     width: 0%;

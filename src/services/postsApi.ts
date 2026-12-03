@@ -8,7 +8,7 @@ export const postsApi = api.injectEndpoints({
       query: (userId) => ({ url: '/posts', params: { user_id: userId } }),
     }),
     createPost: builder.mutation<void, CreatePostPayload>({
-      // Al crear un post, RTK Query vuelve a pedir las listas marcadas con 'Post'
+      // Creating a post refetches the lists tagged with 'Post'
       invalidatesTags: ['Post'],
       query: (payload) => {
         const requestBody = { post: payload }

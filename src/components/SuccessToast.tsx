@@ -24,7 +24,7 @@ const SuccessToast = ({ t, title, message }: SuccessToastProps) => (
     </div>
     <Sparkles className="size-10 shrink-0 text-primary" strokeWidth={1.25} />
 
-    {/* Barra que se llena de azul mientras el toast está abierto */}
+    {/* Progress bar that fills while the toast is open */}
     <div
       className="absolute bottom-0 left-0 h-1 bg-linear-to-r from-primary to-primary/0 animate-toast-progress group-hover:[animation-play-state:paused]"
       style={{ animationDuration: `${TOAST_DURATION}ms` }}

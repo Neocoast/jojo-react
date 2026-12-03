@@ -1,8 +1,8 @@
-import type { Posts as PostType } from '@/services/posts.interfaces';
+import type { PostData } from '@/services/posts.interfaces';
 import { Post } from '@/components/Post';
 
 interface PostsProps {
-  posts: PostType[];
+  posts: PostData[];
 }
 
 const Posts = ({ posts }: PostsProps) => (

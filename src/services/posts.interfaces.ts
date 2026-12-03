@@ -6,7 +6,7 @@ interface PostAuthor {
   email: string
 }
 
-export interface Posts {
+export interface PostData {
   id: number;
   title: string;
   body: string;
@@ -16,11 +16,10 @@ export interface Posts {
   commented?: boolean;
   author: PostAuthor;
   tags: Tag[];
-  imageUrl?: string | null
 }
 
 export interface PostsResponse {
-  posts: Posts[]
+  posts: PostData[]
 }
 
 export interface CreatePostPayload {
