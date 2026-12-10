@@ -1,19 +1,19 @@
 import { useState } from 'react';
-import { useNavigate } from '@tanstack/react-router';
+import { Link, useNavigate } from '@tanstack/react-router';
 import { Home, UserPlus, Heart, LogOut } from 'lucide-react';
 import { useSelector } from 'react-redux';
 
 import type { RootState } from '@/services/store';
 
 import { useGetMeQuery, useSignOutMutation } from '@/services/authApi';
-import { Avatar } from '@/components/Avatar';
 import { ConfirmationModal } from '@/components/ConfirmationModal';
 import { NavButton } from '@/components/NavButton';
-import { UserStat } from '@/components/UserStat';
 import { cn } from '@/lib/utils';
+import { ProfileSummary } from './ProfileSumary';
 
 const ROUTES = {
   login: '/login',
+  myProfile: '/my-profile',
 } as const;
 
 interface SidebarProps {
@@ -21,7 +21,7 @@ interface SidebarProps {
   onClose: () => void;
 }
 
-const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
+const Sidebar = ({ isOpen }: SidebarProps) => {
   const navigate = useNavigate();
   const isAuthenticated = useSelector((state: RootState) => state.auth.isAuthenticated);
   const { data: user } = useGetMeQuery(undefined, { skip: !isAuthenticated });
@@ -41,27 +41,11 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
           isOpen ? 'translate-x-0' : '-translate-x-full',
         )}
       >
-        <div className="bg-white rounded-xl overflow-hidden shadow-sm">
-          <div className="relative overflow-hidden w-full h-39.5">
-            {user && (
-              <Avatar
-                name={user.name}
-                size="100%"
-                className="absolute inset-0 h-full w-full"
-                preserveAspectRatio="none"
-              />
-            )}
-
-            <div className="absolute bottom-0 left-0 right-0 p-3 bg-linear-to-t from-black/50">
-              <p className="font-semibold text-sm text-white">{user?.name}</p>
-              <p className="text-white/80 text-xs">{user?.email}</p>
-            </div>
-          </div>
-          <div className='flex m-4'>
-            <UserStat label="FOLLOWING" count={user?.followees.length ?? 0} />
-            <UserStat label="FOLLOWERS" count={user?.followers.length ?? 0} />
-          </div>
-        </div>
+        {user && (
+          <Link to={ROUTES.myProfile} className="block rounded-xl transition-opacity hover:opacity-90">
+            <ProfileSummary user={user} />
+          </Link>
+        )}
 
         <div className="bg-white rounded-xl shadow-sm p-2 flex flex-col">
           <NavButton icon={Home} label="Home" link="/" />
