@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { createFileRoute, redirect, Outlet } from '@tanstack/react-router';
+import { createFileRoute, redirect, Outlet, useLocation } from '@tanstack/react-router';
 
 import { Navbar } from '@/components/Navbar';
 import { Sidebar } from '@/components/Sidebar';
@@ -7,12 +7,25 @@ import { TrendingTopics } from '@/components/TrendingTopics';
 
 const ProtectedLayout = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const location = useLocation();
+
+  let isProfilePage = false;
+  if (location.pathname === '/my-profile') {
+    isProfilePage = true;
+  }
+
+  let sidebar;
+  if (isProfilePage) {
+    sidebar = null;
+  } else {
+    sidebar = <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />;
+  }
 
   return (
     <div className="flex flex-col min-h-screen">
       <Navbar onToggleSidebar={() => setIsSidebarOpen((currentState) => !currentState)} />
       <div className="flex flex-1 gap-6 p-6">
-        <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
+        {sidebar}
         <main className="flex-1 min-w-0">
           <Outlet />
         </main>
