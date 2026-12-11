@@ -15,6 +15,15 @@ export interface GetUsersParams {
   search?: string;
 }
 
+export interface UserProfile {
+  id: number;
+  name: string;
+  email: string;
+  followed: boolean;
+  followers: User[];
+  followees: User[];
+}
+
 export const usersApi = api.injectEndpoints({
   endpoints: (builder) => ({
     getUsers: builder.query<GetUsersResponse, GetUsersParams>({
@@ -24,7 +33,11 @@ export const usersApi = api.injectEndpoints({
       }),
       providesTags: ['User'],
     }),
+    getUser: builder.query<UserProfile, number>({
+      query: (id) => `/users/${id}`,
+      providesTags: ['User'],
+    }),
   }),
 });
 
-export const { useGetUsersQuery } = usersApi;
+export const { useGetUsersQuery, useGetUserQuery } = usersApi;
