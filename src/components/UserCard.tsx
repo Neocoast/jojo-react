@@ -1,9 +1,8 @@
 import { Link } from '@tanstack/react-router';
-import { UserPlus } from 'lucide-react';
 
 import type { User } from '@/services/users';
 import { Avatar } from '@/components/Avatar';
-import { Button } from '@/components/ui/button';
+import { FollowButton } from '@/components/FollowButton';
 
 interface UserCardProps {
   user: User;
@@ -15,20 +14,8 @@ const UserCard = ({ user, isCurrentUser }: UserCardProps) => {
 
   if (isCurrentUser) {
     followStatus = null;
-  } else if (user.followed) {
-    followStatus = (
-      <Button variant="secondary" className="h-10 px-4">
-        Following
-      </Button>
-
-    );
   } else {
-    followStatus = (
-      <Button className="h-10 px-4">
-        <UserPlus />
-        Follow
-      </Button>
-    );
+    followStatus = <FollowButton user={user} className="h-10 px-4" />;
   }
 
   return (

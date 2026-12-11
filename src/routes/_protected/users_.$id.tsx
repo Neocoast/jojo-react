@@ -4,6 +4,7 @@ import { useGetMeQuery } from '@/services/authApi';
 import { useGetUserQuery } from '@/services/users';
 import { useGetUserPostsQuery } from '@/services/postsApi';
 import { BackButton } from '@/components/BackButton';
+import { FollowButton } from '@/components/FollowButton';
 import { Loader } from '@/components/Loader';
 import { Posts } from '@/components/Posts';
 import { ProfileCard } from '@/components/ProfileCard';
@@ -42,7 +43,10 @@ const UserProfilePage = () => {
     content = (
       <div className="flex flex-col gap-6 md:flex-row">
         <div className="w-full md:w-64 shrink-0">
-          <ProfileCard user={user} />
+          <ProfileCard
+            user={user}
+            actions={<FollowButton user={user} size="xl" className="w-full h-11" />}
+          />
         </div>
 
         <div className="flex-1 min-w-0">

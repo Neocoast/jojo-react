@@ -42,6 +42,7 @@ export const authApi = api.injectEndpoints({
 
     getMe: builder.query<MeResponse, void>({
       query: () => '/users/me',
+      providesTags: ['User'],
     }),
 
     signOut: builder.mutation<void, void>({
