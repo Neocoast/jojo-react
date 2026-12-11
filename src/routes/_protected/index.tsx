@@ -1,20 +1,20 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { skipToken } from '@reduxjs/toolkit/query'
+import { useSelector } from 'react-redux'
 
+import type { RootState } from '@/services/store'
 import { CreatePostForm } from '@/components/CreatePostForm'
 import { Posts } from '@/components/Posts'
 import { Loader } from '@/components/Loader'
-import { useGetMeQuery } from '@/services/authApi'
-import { useGetUserPostsQuery } from '@/services/postsApi'
+import { useGetFeedQuery, useGetPostsQuery } from '@/services/postsApi'
 
 const RouteComponent = () => {
-  const { data: user, isLoading: isUserLoading, error: userError } = useGetMeQuery()
+  const isAuthenticated = useSelector((state: RootState) => state.auth.isAuthenticated)
+  const feedQuery = useGetFeedQuery(undefined, { skip: !isAuthenticated })
+  const postsQuery = useGetPostsQuery(undefined, { skip: isAuthenticated })
 
-  const postsQuery = useGetUserPostsQuery(user ? user.id : skipToken)
+  const { data, isLoading, error } = isAuthenticated ? feedQuery : postsQuery
 
-  const posts = postsQuery.data?.posts ?? []
-  const isLoading = isUserLoading || postsQuery.isLoading
-  const error = userError || postsQuery.error
+  const posts = data?.posts ?? []
 
   let content;
   if (isLoading) {
@@ -22,7 +22,7 @@ const RouteComponent = () => {
   } else if (error) {
     content = <p>Something went wrong. Please try again.</p>
   } else if (posts.length === 0) {
-    content = <p>You haven't posted anything yet.</p>
+    content = <p>No posts yet.</p>
   } else {
     content = <Posts posts={posts} />
   }
