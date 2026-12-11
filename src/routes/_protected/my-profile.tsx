@@ -1,35 +1,20 @@
-import { createFileRoute, useCanGoBack, useNavigate, useRouter } from '@tanstack/react-router';
+import { createFileRoute } from '@tanstack/react-router';
 import { skipToken } from '@reduxjs/toolkit/query';
-import { ChevronLeft } from 'lucide-react';
 
 import { useGetMeQuery } from '@/services/authApi';
 import { useGetUserPostsQuery } from '@/services/postsApi';
+import { BackButton } from '@/components/BackButton';
 import { Loader } from '@/components/Loader';
 import { Posts } from '@/components/Posts';
 import { ProfileCard } from '@/components/ProfileCard';
 import { Button } from '@/components/ui/button';
 
 const MyProfilePage = () => {
-  const router = useRouter();
-  const navigate = useNavigate();
-  const canGoBack = useCanGoBack();
-
-  // Si ya se pidió /users/me (por ejemplo desde el Sidebar), RTK Query usa el cache
   const { data: user, isLoading: isUserLoading, error: userError } = useGetMeQuery();
 
-  // No pedimos los posts hasta tener el id del usuario
   const postsQuery = useGetUserPostsQuery(user ? user.id : skipToken);
 
   const posts = postsQuery.data?.posts ?? [];
-
-  // Si entraron directo por URL no hay página anterior en la app, entonces vamos a la Home
-  const handleBack = () => {
-    if (canGoBack) {
-      router.history.back();
-    } else {
-      navigate({ to: '/' });
-    }
-  };
 
   let postsContent;
   if (postsQuery.isLoading) {
@@ -51,7 +36,20 @@ const MyProfilePage = () => {
     content = (
       <div className="flex flex-col gap-6 md:flex-row">
         <div className="w-full md:w-64 shrink-0">
-          <ProfileCard user={user} />
+          <ProfileCard
+            user={user}
+            tags={user.favoriteTags}
+            actions={
+              <>
+                <Button size="xl" className="w-full h-11 bg-slate-100 text-primary hover:bg-slate-200">
+                  Edit Personal Information
+                </Button>
+                <Button size="xl" className="w-full h-11">
+                  See my likes
+                </Button>
+              </>
+            }
+          />
         </div>
 
         <div className="flex-1 min-w-0">
@@ -63,12 +61,7 @@ const MyProfilePage = () => {
 
   return (
     <div className="flex flex-col gap-4">
-      <div>
-        <Button variant="ghost" onClick={handleBack}>
-          <ChevronLeft />
-          Back
-        </Button>
-      </div>
+      <BackButton />
 
       {content}
     </div>

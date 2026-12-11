@@ -16,6 +16,7 @@ import { Route as ProtectedUsersRouteImport } from './routes/_protected/users'
 import { Route as ProtectedMyProfileRouteImport } from './routes/_protected/my-profile'
 import { Route as AuthSignupRouteImport } from './routes/_auth/signup'
 import { Route as AuthLoginRouteImport } from './routes/_auth/login'
+import { Route as ProtectedUsersIdRouteImport } from './routes/_protected/users_.$id'
 
 const ProtectedRoute = ProtectedRouteImport.update({
   id: '/_protected',
@@ -50,6 +51,11 @@ const AuthLoginRoute = AuthLoginRouteImport.update({
   path: '/login',
   getParentRoute: () => AuthRoute,
 } as any)
+const ProtectedUsersIdRoute = ProtectedUsersIdRouteImport.update({
+  id: '/users_/$id',
+  path: '/users/$id',
+  getParentRoute: () => ProtectedRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof ProtectedIndexRoute
@@ -57,6 +63,7 @@ export interface FileRoutesByFullPath {
   '/signup': typeof AuthSignupRoute
   '/my-profile': typeof ProtectedMyProfileRoute
   '/users': typeof ProtectedUsersRoute
+  '/users/$id': typeof ProtectedUsersIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof ProtectedIndexRoute
@@ -64,6 +71,7 @@ export interface FileRoutesByTo {
   '/signup': typeof AuthSignupRoute
   '/my-profile': typeof ProtectedMyProfileRoute
   '/users': typeof ProtectedUsersRoute
+  '/users/$id': typeof ProtectedUsersIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -74,12 +82,19 @@ export interface FileRoutesById {
   '/_protected/my-profile': typeof ProtectedMyProfileRoute
   '/_protected/users': typeof ProtectedUsersRoute
   '/_protected/': typeof ProtectedIndexRoute
+  '/_protected/users_/$id': typeof ProtectedUsersIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/login' | '/signup' | '/my-profile' | '/users'
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/signup'
+    | '/my-profile'
+    | '/users'
+    | '/users/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/login' | '/signup' | '/my-profile' | '/users'
+  to: '/' | '/login' | '/signup' | '/my-profile' | '/users' | '/users/$id'
   id:
     | '__root__'
     | '/_auth'
@@ -89,6 +104,7 @@ export interface FileRouteTypes {
     | '/_protected/my-profile'
     | '/_protected/users'
     | '/_protected/'
+    | '/_protected/users_/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -147,6 +163,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthLoginRouteImport
       parentRoute: typeof AuthRoute
     }
+    '/_protected/users_/$id': {
+      id: '/_protected/users_/$id'
+      path: '/users/$id'
+      fullPath: '/users/$id'
+      preLoaderRoute: typeof ProtectedUsersIdRouteImport
+      parentRoute: typeof ProtectedRoute
+    }
   }
 }
 
@@ -166,12 +189,14 @@ interface ProtectedRouteChildren {
   ProtectedMyProfileRoute: typeof ProtectedMyProfileRoute
   ProtectedUsersRoute: typeof ProtectedUsersRoute
   ProtectedIndexRoute: typeof ProtectedIndexRoute
+  ProtectedUsersIdRoute: typeof ProtectedUsersIdRoute
 }
 
 const ProtectedRouteChildren: ProtectedRouteChildren = {
   ProtectedMyProfileRoute: ProtectedMyProfileRoute,
   ProtectedUsersRoute: ProtectedUsersRoute,
   ProtectedIndexRoute: ProtectedIndexRoute,
+  ProtectedUsersIdRoute: ProtectedUsersIdRoute,
 }
 
 const ProtectedRouteWithChildren = ProtectedRoute._addFileChildren(

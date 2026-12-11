@@ -1,10 +1,16 @@
-import type { MeResponse } from "@/services/auth.interfaces";
 import { Avatar } from '@/components/Avatar';
 import { UserStat } from "./UserStat";
 
 
+export interface ProfileSummaryUser {
+  name: string;
+  email: string;
+  followers: { id: number }[];
+  followees: { id: number }[];
+}
+
 interface ProfileSummaryProps {
-  user: MeResponse;
+  user: ProfileSummaryUser;
 }
 
 

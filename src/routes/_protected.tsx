@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { createFileRoute, redirect, Outlet, useLocation } from '@tanstack/react-router';
+import { createFileRoute, redirect, Outlet, useMatchRoute } from '@tanstack/react-router';
 
 import { Navbar } from '@/components/Navbar';
 import { Sidebar } from '@/components/Sidebar';
@@ -7,11 +7,13 @@ import { TrendingTopics } from '@/components/TrendingTopics';
 
 const ProtectedLayout = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const location = useLocation();
+  const matchRoute = useMatchRoute();
+
 
   let isProfilePage = false;
-  if (location.pathname === '/my-profile') {
+  if (matchRoute({ to: '/my-profile' }) || matchRoute({ to: '/users/$id' })) {
     isProfilePage = true;
+
   }
 
   let sidebar;

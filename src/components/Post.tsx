@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router';
 import { MoreVertical, Heart, MessageCircle, Repeat2, Share2, Send } from 'lucide-react';
 
 import type { PostData } from '@/services/posts.interfaces';
@@ -11,11 +12,17 @@ interface PostProps {
 const Post = ({ post }: PostProps) => (
   <div className="bg-white rounded-xl shadow-sm p-4 flex flex-col gap-4">
     <div className="flex items-center gap-4">
-      <Avatar name={post.author.name} size={40} className="rounded-full" />
-      <div className="flex-1">
-        <p className="font-semibold text-sm">{post.author.name}</p>
-        <p className="text-xs text-muted-foreground">{post.author.email}</p>
-      </div>
+      <Link
+        to="/users/$id"
+        params={{ id: String(post.author.id) }}
+        className="flex flex-1 min-w-0 items-center gap-4 rounded-lg hover:opacity-80"
+      >
+        <Avatar name={post.author.name} size={40} className="rounded-full" />
+        <div className="flex-1 min-w-0">
+          <p className="font-semibold text-sm">{post.author.name}</p>
+          <p className="text-xs text-muted-foreground">{post.author.email}</p>
+        </div>
+      </Link>
       <button aria-label="Post options">
         <MoreVertical className="size-4 text-muted-foreground" />
       </button>
